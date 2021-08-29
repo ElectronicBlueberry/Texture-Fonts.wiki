@@ -254,8 +254,31 @@ Also See: [Char Settings Tutorial](#char-settings)
 
 ### Upscaling Fonts
 
+A fonts textures can be upscaled. This is especially useful for small pixel-art fonts. The fonts original import flags will be maintained. This way you can, for example, import a pixel art font with filtering applies, upscale it with "Nearest", and keep a pixel-art look, while benefitting from font-filtering for smooth edges when rotating, moving or scaling the font.
+
+There are however some things to watch out for:
+The scaled image will be attached to the font resource, which can bloat it's size. Also the image will not rescale itself, when the source image changes. Turn the scale down, and up again to trigger a rescale, and reload the changed texture.
+
+All texture specific settings use pixel values in the source textures domain, with the scaling factor being applied automatically, so you will not need to adjust your "Rect" or "Texture Offset" settings, when scaling a texture.
+
+The font wide-settings under the "Font Settings" tab, are in font-pixel values, which means you will need to take into account any texture scaling, when adjusting these values. This is also true for "Char Settings", and "Kerning Pairs".
+
 ### Extending other Fonts
+
+You can extend existing Bitmap fonts, by setting the "Fallback" value in the Inspector. These BitmapFonts can be generated from other fonts with tools like [Bitmap Font Generator](https://www.angelcode.com/products/bmfont/). When first setting a fallback font, your fonts will most likely not align, and you will need to adjust your fonts "Ascent" value. This might not always work as intended, and strange results are possible, so an alternative is to remove the Ascent from the imported font.
+
+To do so, open the `.fnt` file in a text editor, search for `base=`, and set it's value to 0 (or anything else). Changing the Ascent through the Godot Inspector on a imported font, will work in the editor, but wont work when running the project, as this setting is not saved.
 
 ### Using Unicode Characters
 
+Any field which prompts a character input (eg.: `Characters in Texture`, `Char Setting > for`) accepts Unicode character codes in the Format `\U+XXXX;`, where x is the hex number of the character. This input will be treated as a single character. At the time of writing, Godot only supports Unicode characters up to `\U+FFFF;`, but this might change in the future.
+
 ### Adding Emoji
+
+[[img/font_editor_6.png]] |
+--- |
+_mapping emojis from [Twemoji](https://twemoji.twitter.com/)_ |
+
+Putting [Extending other Fonts](#extending-other-fonts) and [Using Unicode Characters](#using-unicode-characters) together, we can add our own emoji to a font. There is an example of this being done in the [Repository](https://github.com/ElectronicBlueberry/Texture-Fonts/tree/master/examples/emoji).
+
+The emoji can be loaded as single images, or on one texture. To circumvent the restriction of Godot only supporting characters up to `\U+FFFF;`, we can instead map these emojis to characters which are hardly ever used, like ☻ (`\U+263b;`).
