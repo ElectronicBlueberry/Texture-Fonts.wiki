@@ -138,7 +138,7 @@ Like for [Kerning Pairs](#kerning-pairs), you can apply this setting to multiple
 
 #### Increasing the Width for your Space Character
 
-Your space is likely very small, as it only has the width of your gap (unless your font is monospaced). To increase it, ass a Char Setting, insert a blank space into `for`, and increase the advance value.
+Your space is likely very small, as it only has the width of your gap (unless your font is monospaced). To increase it, add a Char Setting, insert a blank space into `for`, and increase the advance value.
 
 ### Done
 
