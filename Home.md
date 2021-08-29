@@ -100,7 +100,7 @@ You might notice a delay between adjusting the settings and seeing changes in th
 --- |
 _example kerning pair_ |
 
-Some of your characters might seem a bit too far away from each other. This often happens when large overhanging characters, like capital "T", are next to small charters.
+Some of your characters might seem a bit too far away from each other. This often happens when large overhanging characters, like capital "T", are next to small characters.
 
 Since this only happens between some pairings, this needs to be adjusted on a per-pairing basis. This is what "Kerning Pairs" are for.
 
