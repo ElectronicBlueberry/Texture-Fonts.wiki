@@ -11,6 +11,8 @@ Download the plugin from the [Releases](https://github.com/ElectronicBlueberry/T
 Alternatively, you can look at some examples from [this repository](https://github.com/ElectronicBlueberry/Texture-Fonts).
 Press "Code 🠻", "Download Zip", extract the files, and open the .project file with Godot.
 
+### Creating your first Font
+
 To create a new font, right click in Godot's "FileSystem" dock, and choose  "New Resource...".
 Then, search for "TextureFont" under `Resource > Font > BitmapFont > TextureFont` and press "Create".
 
@@ -28,6 +30,8 @@ If you have some characters which are much larger than others, use a separate te
 
 Don't worry if some characters like "p, y or q" are "floating" above the baseline.
 Their offset can be adjusted later on.
+
+### Loading a Texture
 
 To load your texture into the font, press "Add" in the files section, and choose your font from the file system.
 
@@ -51,6 +55,14 @@ Hover over the characters in your texture, and check if each character fits into
 [[img/font_editor_2_wrong.png]] | [[img/font_editor_2_correct.png]]
 ------ | ------
 _wrong texture settings_ | _correct texture settings_
+
+You can pan the preview by dragging it, and zoom in/out with your mouse wheel.
+
+We will ignore the "Upscale Texture" option for now. If you are interested in upscaling your texture, see the "Editor Reference" for details.
+
+### Adjusting Font Settings
+
+
 
 ## Editor Reference
 
