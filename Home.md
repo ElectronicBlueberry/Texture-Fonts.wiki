@@ -85,7 +85,7 @@ First, lets go over some general font-wide settings under the section "Font Sett
 - Gap - the gap, or "advance", between each character.
 - Horizontal Align - changes the align of every character in the x axis, moving it left or right.
 - Vertical Align - changes the align of every character in the y axis.
-- Ascent - only has a effect when combining multiple fonts. See "Extending other Fonts" (TODO) for details.
+- Ascent - only has a effect when combining multiple fonts. See [Extending other Fonts](#extending-other-fonts) for details.
 - Monospaced - when this option is selected, all you characters will be treated as having the same width, which is that of your "Rect Size" width of your first texture.
 
 Play around with these settings, and watch your font change in the Preview.
@@ -146,11 +146,59 @@ Congrats! You now know how to make your own fonts. Go be creative, or read on fo
 
 #### Further Reading
 
-
+- [Upscaling Fonts](#upscaling-fonts)
+- [Extending other Fonts](#extending-other-fonts)
+- [Using Unicode Characters](#using-unicode-characters)
+- [Adding Emoji](#adding-emoji)
 
 ## Editor Reference
 
+### Textures
+
+#### Files
+
+A list of image-files in this font. Fonts can have any amount of textures linked to them. Each texture has it's own settings.
+
+#### Rect Size
+
+The bounding box of a character in the currently selected file.
+It is recommended to set this as low as possible, without clipping any characters.
+
+#### Rect Gap
+
+The gap from one character bounding box to the next, in the selected file. Can be used to hide a grid in the image texture, or to reduce the [Rect Size](#rect-size).
+
+#### Texture Offset
+
+Offset from the upper left corner of the texture in the selected file, to the Rect of the first character.
+
+#### Upscale Texture
+
+Upscales the input image-texture of the selected file, and saves the upscaled version in the font resource. Most useful for pixel-art fonts.
+
+The scaled Texture retains the original textures input flags, regardless of up-sampling method used.
+
+- Scale - default: 1x. Amount of scaling applied
+- Interpolation - default: nearest. Up-sampling method/scaling algorithm to use.
+
+#### Characters in Texture
+
+What characters appear in the selected file.
+The lines of this text-block need to match the lines in the image. Enter either letters, or use `\U+XXXX;` to add Unicode characters. (currently limited to max `\U+FFFF;`)
+
+Also See: [Using Unicode Characters](#using-unicode-characters)
+
+#### View Texture
+
+Preview the image and mappings of the selected file.
+
+Drag to pan, scroll to zoom.
+
+Also See: [Loading a Texture](#loading-a-texture)
+
 ### Font Settings
+
+Note: When using texture scaling, the following values correspond to the scaled textures pixel values, not to the input texture, as they are font-wide.
 
 #### Height
 
@@ -160,12 +208,54 @@ Total height your font occupies in text. It will influence how controls expand t
 
 The gap, or "advance", between each character. Can be negative.
 
-## API Reference
+#### Horizontal Align
+
+Changes the x-alignment for all characters.
+
+#### Vertical Align
+
+Changes the y-alignment for all characters.
+
+#### Ascent
+
+The fonts built in "ascent" property. Only affects the font when using multiple fonts, via the "Fallback" property of the font.
+
+Also see: [Extending other Fonts](#extending-other-fonts)
+
+#### Monospaced
+
+Turns off the cropping of characters, making each character as wide as the "Rect Size" x-value of its texture.
+
+When using a [Phantom Space Character](#phantom-space), sets the width of the space char to that of the "Rect Size" x-value of the first texture.
+
+#### Kerning Pair Settings
+
+- from - what character(s) form the first of the pair.
+- to - what characters(s) form the other half of the pair.
+- kerning - decreases the spacing between the characters. Can be negative, to increase the spacing.
+
+Also See: [Kerning Pairs](#kerning-pairs)
+
+#### Character Settings
+
+- for - what character(s) this setting applies to.
+- advance - by how much to increase the characters with in the font.
+- offset - how to align the character in the font.
+
+Also See: [Char Settings Tutorial](#char-settings)
+
+#### Preview
+
+- scale - temporary zoom, to test how the font scales.
+- color - background color to preview the font over.
+- text field - type anything. Has the font applied, to see what it will look like in use.
 
 ## Additional Info
 
 ### Upscaling Fonts
 
 ### Extending other Fonts
+
+### Using Unicode Characters
 
 ### Adding Emoji
