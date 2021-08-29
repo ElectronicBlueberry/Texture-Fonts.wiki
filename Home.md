@@ -17,7 +17,7 @@ Then, search for "TextureFont" under `Resource > Font > BitmapFont > TextureFont
 You will need a texture containing some of the characters you wish to add as a font.
 Create one in any graphics application, or take one from the examples in the repository.
 
-![Font Example](/img/aseprite_font_example_1.png)
+![Font Example](img/aseprite_font_example_1.png)
 _example font texture in Aseprite_
 
 The characters on your texture need to be equally spaced horizontally and vertically.
