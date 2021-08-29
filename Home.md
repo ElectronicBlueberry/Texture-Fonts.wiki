@@ -123,7 +123,7 @@ b | z | 4
 
 [[img/font_editor_5.png]] |
 --- |
-_Char settings from the default font, for the_ space _character,_ j _,_ p _,_ g _,_ q _and_ y |
+_Char settings from an example font, for the_ space _character,_ j _,_ p _,_ g _,_ q _and_ y |
 
 Some characters might have strange positioning, being too high, low, or wide. The letter "j" is often too wide, as it's tail could slip under most other characters, saving space.
 
