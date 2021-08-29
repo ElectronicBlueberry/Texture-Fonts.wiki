@@ -31,6 +31,10 @@ If you have some characters which are much larger than others, use a separate te
 Don't worry if some characters like "p, y or q" are "floating" above the baseline.
 Their offset can be adjusted later on.
 
+#### Phantom Space
+
+You do not need to add a empty space to your image for the "space" character. If you do not define a space character, one will be created for you. Also see: [Increasing the Width for your Space Character](#increasing-the-width-for-your-space-character).
+
 ### Loading a Texture
 
 To load your texture into the font, press "Add" in the files section, and choose your font from the file system.
@@ -58,7 +62,7 @@ _wrong texture settings_ | _correct texture settings_
 
 You can pan the preview by dragging it, and zoom in/out with your mouse wheel.
 
-We will ignore the "Upscale Texture" option for now. If you are interested in upscaling your texture, see "Upscaling Textures" (TODO) for details.
+We will ignore the "Upscale Texture" option for now. If you are interested in upscaling your texture, see [Upscaling Fonts](#upscaling-fonts) for details.
 
 ### Adjusting Font Settings
 
@@ -115,6 +119,35 @@ a | z | 4
 b | d | 4
 b | z | 4
 
+#### Char Settings
+
+[[img/font_editor_5.png]] |
+--- |
+_Char settings from the default font, for the_ space _character,_ j _,_ p _,_ g _,_ q _and_ y |
+
+Some characters might have strange positioning, being too high, low, or wide. The letter "j" is often too wide, as it's tail could slip under most other characters, saving space.
+
+You can adjust the positioning of individual characters by adding a "Char Setting" for it.
+
+Following settings are available:
+
+- Advance - additional width to add to your character. Can be negative, decreasing the width of a character.
+- Offset - moves the alignment of the character in the font. Can be used together wit a negative advance, to overlap characters.
+
+Like for [Kerning Pairs](#kerning-pairs), you can apply this setting to multiple characters at once, by putting multiple letters into the `for` field.
+
+#### Increasing the Width for your Space Character
+
+Your space is likely very small, as it only has the width of your gap (unless your font is monospaced). To increase it, ass a Char Setting, insert a blank space into `for`, and increase the advance value.
+
+### Done
+
+Congrats! You now know how to make your own fonts. Go be creative, or read on for more details and advanced features.
+
+#### Further Reading
+
+
+
 ## Editor Reference
 
 ### Font Settings
@@ -128,3 +161,11 @@ Total height your font occupies in text. It will influence how controls expand t
 The gap, or "advance", between each character. Can be negative.
 
 ## API Reference
+
+## Additional Info
+
+### Upscaling Fonts
+
+### Extending other Fonts
+
+### Adding Emoji
