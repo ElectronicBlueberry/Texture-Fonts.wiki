@@ -48,7 +48,7 @@ Then you will need to adjust the "Rect" settings. These settings dictate what ch
 You can use the "Texture Preview" Field, to check if you got the settings right.
 Hover over the characters in your texture, and check if each character fits into the red bounding box, and has the correct character associated with it.
 
-[[img/font_editor_2_wrong.png]] | [[img/font_editor_2_currect.png]]
+[[img/font_editor_2_wrong.png]] | [[img/font_editor_2_correct.png]]
 ------ | ------
 _wrong texture settings_ | _correct texture settings_
 
