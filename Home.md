@@ -29,6 +29,29 @@ If you have some characters which are much larger than others, use a separate te
 Don't worry if some characters like "p, y or q" are "floating" above the baseline.
 Their offset can be adjusted later on.
 
+To load your texture into the font, press "Add" in the files section, and choose your font from the file system.
+
+[[img/font_editor_1.png]] |
+--- |
+_new font after selecting and loading example texture_ |
+
+Now you will need to adjust some settings to load the font properly.
+
+First, type out every character which appears on the texture into the "Characters in Texture" section. Add a line-break for every row in your texture. This way the texture font will know what character codes to add.
+
+Then you will need to adjust the "Rect" settings. These settings dictate what character code will be mapped to which part of your texture.
+
+- Rect Size - is the area your individual characters each fit into.
+- Rect Gap - is the gap between your characters in the image. if you used a grid in your image, you can use this property to exclude it from the final font.
+- Texture Offset - is the offset your first character has from the upper left corner of your image.
+
+You can use the "Texture Preview" Field, to check if you got the settings right.
+Hover over the characters in your texture, and check if each character fits into the red bounding box, and has the correct character associated with it.
+
+[[img/font_editor_2_wrong.png]] | [[img/font_editor_2_currect.png]]
+------ | ------
+_wrong texture settings_ | _correct texture settings_
+
 ## Editor Reference
 
 ## API Reference
