@@ -132,7 +132,7 @@ You can adjust the positioning of individual characters by adding a "Char Settin
 Following settings are available:
 
 - Advance - additional width to add to your character. Can be negative, decreasing the width of a character.
-- Offset - moves the alignment of the character in the font. Can be used together wit a negative advance, to overlap characters.
+- Offset - moves the alignment of the character in the font. Can be used together with a negative advance, to overlap characters.
 
 Like for [Kerning Pairs](#kerning-pairs), you can apply this setting to multiple characters at once, by putting multiple letters into the `for` field.
 
